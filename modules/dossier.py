@@ -22,7 +22,7 @@ def gerar_dossie_vaga(vaga_info: dict, analise_ia: dict, output_dir: str = "doss
     perguntas_recrutador = dossie_data.get("perguntas_para_recrutador", [])
     pitch = dossie_data.get("pitch_elevador", "")
 
-    conteudo_md = f"""# 📋 Dossiê de Preparação para Entrevista
+    conteudo_md = f"""# Dossiê de Preparação para Entrevista
 
 **Cargo:** {vaga_info.get('titulo')}
 **Empresa:** {vaga_info.get('empresa')}
@@ -32,22 +32,22 @@ def gerar_dossie_vaga(vaga_info: dict, analise_ia: dict, output_dir: str = "doss
 
 ---
 
-## 🎯 Justificativa do Match
+## Justificativa do Match
 {analise_ia.get('justificativa_match', 'N/A')}
 
 ---
 
-## 🎙️ Pitch de Apresentação (1 Minuto)
+## Pitch de Apresentação (1 Minuto)
 > "{pitch or 'Apresente sua trajetória destacando sua experiência prática em backend, COBOL/Mainframe, Java e automações n8n/IA Generativa.'}"
 
 ---
 
-## 💪 Pontos Fortes a Destacar na Entrevista
+## Pontos Fortes a Destacar na Entrevista
 """
     for pf in pontos_fortes:
         conteudo_md += f"- {pf}\n"
 
-    conteudo_md += "\n---\n\n## ❓ Perguntas Prováveis & Respostas Sugeridas\n\n"
+    conteudo_md += "\n---\n\n## Perguntas Prováveis & Respostas Sugeridas\n\n"
     for i, item in enumerate(perguntas_provaveis, 1):
         if isinstance(item, dict):
             pergunta = item.get("pergunta", "")
@@ -55,16 +55,16 @@ def gerar_dossie_vaga(vaga_info: dict, analise_ia: dict, output_dir: str = "doss
         else:
             pergunta = str(item)
             resposta = "Responda utilizando sua experiência prática factual registrada no perfil."
-        conteudo_md += f"### {i}. {pergunta}\n**💡 Resposta Recomendada:** {resposta}\n\n"
+        conteudo_md += f"### {i}. {pergunta}\n**Resposta Recomendada:** {resposta}\n\n"
 
-    conteudo_md += "---\n\n## 💡 Perguntas Estratégicas para Fazer ao Recrutador\n\n"
+    conteudo_md += "---\n\n## Perguntas Estratégicas para Fazer ao Recrutador\n\n"
     for pr in perguntas_recrutador:
         conteudo_md += f"- {pr}\n"
 
-    conteudo_md += "\n---\n\n## 📝 Resumo Profissional Otimizado para ATS\n"
+    conteudo_md += "\n---\n\n## Resumo Profissional Otimizado para ATS\n"
     conteudo_md += f"{analise_ia.get('resumo_adaptado', '')}\n"
 
-    conteudo_md += "\n---\n\n## ✉️ Carta de Apresentação Gerada\n"
+    conteudo_md += "\n---\n\n## Carta de Apresentação Gerada\n"
     conteudo_md += f"{analise_ia.get('cover_letter', '')}\n"
 
     with open(caminho_arquivo, "w", encoding="utf-8") as f:

@@ -84,7 +84,7 @@ def gerar_pdf_curriculo(perfil_base: dict, analise_ia: dict, output_filename: st
     for hab in habilidades_raw:
         hab_str = str(hab).strip()
         # Garante que nao insira alucinaçoes nao presentes no perfil (ex: Cypress, Playwright, Selenium, RestAssured)
-        alucinacoes = ["cypress", "playwright", "selenium", "restassured", "angular", "vue", "react native", "kubernetes"]
+        alucinacoes = ["cypress", "playwright", "selenium", "restassured", "angular", "vue", "react native"]
         if not any(aluc in hab_str.lower() for aluc in alucinacoes if not any(aluc in sa.lower() for sa in skills_autorizadas)):
             habilidades_lista.append(hab_str)
             

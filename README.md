@@ -1,46 +1,51 @@
-# 🚀 Agente Autônomo de Vagas, Auto-Apply e Otimização de CV (AI-Driven ATS)
+# Agente Autônomo de Vagas, Auto-Apply e Otimização de CV (AI-Driven ATS)
 
-Agente autônomo em **Python 3.10+** desenvolvido para buscar, filtrar, analisar e aplicar automaticamente para vagas de Tecnologia no Brasil (com foco em **COBOL, Mainframe, Java Junior, Python Junior, Trainee TI, Analista de Sistemas e Automação / n8n / Low-code / No-code / Vibe Code**).
+Agente autônomo em **Python 3.10+** desenvolvido para buscar, filtrar, analisar e aplicar automaticamente para vagas de Tecnologia no Brasil (com foco em **DEVOPS, SRE, PYTHON, ANALISTA DE INFRAESTRUTURA, CLOUD ENGINEER, PLATFORM ENGINEER**).
 
 O sistema utiliza a API da **Groq** (`llama-3.3-70b-versatile`) para calcular o score de aderência ATS (Match %), gerar currículos customizados em PDF via **ReportLab**, criar dossiês de preparação para entrevista e cartas de apresentação, enviando candidaturas automáticas por e-mail, registrando todo o histórico no **Supabase** (PostgreSQL) e fornecendo uma interface interativa completa via **Bot no Telegram**.
 
 ---
 
-## 🏗️ Arquitetura do Repositório
+## Arquitetura do Repositório
 
 ```text
 agente-vagaas/
 ├── .github/
 │   └── workflows/
-│       ├── cron_agente.yml        # Varredura automática 8x ao dia (08h às 22h BRT)
-│       ├── cron_daily_report.yml  # Relatório diário de desempenho (Daily Digest às 20h BRT)
-│       └── cron_weekly_report.yml # Relatório semanal de analytics (Domingo às 12h BRT)
+│       ├── cron_agente.yml
+│       ├── cron_daily_report.yml
+│       └── cron_weekly_report.yml
 ├── modules/
 │   ├── __init__.py
-│   ├── scraper.py             # Varredura multicanal (SerpAPI, Programathor, GitHub, RSS) + Deep Scraping
-│   ├── tailor.py              # Análise de aderência, customização ATS e higienização factual via Groq LLM
-│   ├── pdf_generator.py       # Gerador de currículo em PDF limpo e factual via ReportLab
-│   ├── dossier.py             # Gerador de Dossiê de Preparação para Entrevistas (Markdown)
-│   ├── cover_letter.py        # Gerador de Carta de Apresentação Profissional (TXT)
-│   ├── database.py            # Persistência, sanitização e sincronização de dados no Supabase
-│   ├── notifier.py            # Envio de Auto-Apply por Gmail SMTP e notificações no Telegram
-│   └── telegram_bot.py        # Bot Interativo do Telegram com Trava de Instância Única (Socket Lock)
-├── master_profile.sample.json # Modelo de perfil sem informações sensíveis (Template)
-├── master_profile.json        # Perfil mestre real do candidato (No .gitignore / Dados Sensíveis)
-├── vagas_processadas.json     # Cache local anti-duplicata
-├── schema_supabase.sql        # Script DDL completo de tabelas e permissões do Supabase
-├── weekly_report.py           # Script de geração do relatório semanal (E-mail + Telegram)
-├── main.py                    # Orquestrador principal do pipeline
-├── requirements.txt           # Dependências do projeto
-└── README.md                  # Documentação completa do projeto
+│   ├── cover_letter.py
+│   ├── database.py
+│   ├── dossier.py
+│   ├── notifier.py
+│   ├── pdf_generator.py
+│   ├── scraper.py
+│   ├── tailor.py
+│   └── telegram_bot.py
+├── scratch/
+│   ├── test_full_scraper.py
+│   ├── test_queries.py
+│   └── test_scraper.py
+├── .env
+├── .gitignore
+├── main.py
+├── master_profile.json
+├── README.md
+├── requirements.txt
+├── schema_supabase.sql
+├── vagas_processadas.json
+└── weekly_report.py
 ```
 
 ---
 
-## ✨ Principais Funcionalidades
+## Principais Funcionalidades
 
-### 🌐 Multi-Fonte de Coleta (Gratuita e Otimizada)
-1. **Google Jobs (SerpAPI Otimizada)**: Pesquisas direcionadas por tecnologia (`Java Junior`, `Python Junior`, `Analista de Sistemas`, `COBOL Mainframe`, `Trainee TI`, `n8n automacao`, `low code no code`). Indexa automaticamente portais como **Remotar**, **Gupy**, **Catho**, **InfoJobs**, **LinkedIn**, **WhatJobs** e portais de empresas.
+### Fonte de Coleta (Gratuita e Otimizada)
+1. **Google Jobs (SerpAPI Otimizada)**: Pesquisas direcionadas por tecnologia (`DevOps`, `SRE`, `Analista de Infraestrutura`, `DevSecOps`). Indexa automaticamente portais como **Remotar**, **Gupy**, **Catho**, **InfoJobs**, **LinkedIn**, **WhatJobs** e portais de empresas.
 2. **Programathor**: Scraper direto do portal de vagas tech no Brasil (**0 consumo de cota**).
 3. **Fóruns & Comunidades Dev no GitHub**: Coleta em tempo real via API REST nos maiores repositórios de TI do Brasil (**0 consumo de cota**):
    - `backend-br/vagas` (Backend / Microserviços / Java / Python / COBOL / Node)
@@ -55,27 +60,27 @@ agente-vagaas/
 
 ---
 
-### 🛡️ Regra de Veracidade Absoluta (Zero Mentiras / Zero Alucinação)
+### Regra de Veracidade (Zero Mentiras / Zero Alucinação)
 - **Fonte Única da Verdade (`master_profile.json`)**: O gerador de currículos e cartas de apresentação é estritamente limitado ao histórico factual do candidato.
 - **Bloqueio Factual de Ferramentas**: É terminantemente proibida a invenção de ferramentas ou linguagens inexistentes no perfil mestre (ex: *Cypress, Playwright, Selenium, RestAssured, React Native, Angular, Kubernetes* nunca são inseridos no currículo).
 - **Higienização em Camadas (Python Post-Processing)**: Em `modules/tailor.py` e `modules/pdf_generator.py`, qualquer habilidade sugerida pela IA que não esteja presente no conjunto de competências reais do candidato é sumariamente descartada pelo código antes da geração do PDF.
 
 ---
 
-### 🕵️‍♂️ Deep Scraping & Auto-Apply Inteligente
+### Deep Scraping & Auto-Apply Inteligente
 - **Deep Scraping de Contatos**: Investiga o HTML da página oficial da vaga para extrair e-mails diretos de recrutadores (`recrutamento@`, `rh@`, `vagas@`, `talent@`).
 - **Auto-Apply por E-mail**: Se o e-mail de RH for identificado, o robô dispara a candidatura **100% no automático**, anexando o PDF `CV_[Nome]_[Empresa].pdf` e enviando uma cópia de confirmação para o e-mail do próprio candidato.
 - **Gestão de Limpeza**: Deleta os PDFs e arquivos temporários do disco local após a notificação, mantendo a cópia e o histórico salvos 100% no Supabase.
 
 ---
 
-### 🛡️ Filtros Estritos de Qualificação e Localidade
+### Filtros Estritos de Qualificação e Localidade
 
-- ✅ **Aprovados**:
+- **Aprovados**:
   - **Localização**: 100% Remoto (Home Office / Remote em qualquer lugar do Brasil) OU Híbrido/Presencial localizado **estritamente no Estado do Rio de Janeiro (RJ)**.
   - **Cargos**: COBOL, Mainframe, Automação / n8n / Low-code / No-code / Vibe Code (**Júnior, Trainee ou Pleno**); Analista de Sistemas, Java, Python (**Júnior / Trainee / Estágio**).
   - **Candidatura**: 100% Gratuita.
-- ❌ **Descartados**:
+- **Descartados**:
   - **Localização Incompatível**: 100% de descarte de vagas presenciais ou híbridas fora do RJ (ex: São Paulo, Barueri, Alphaville, Belo Horizonte, Curitiba, Porto Alegre, Brasília, etc.).
   - **Sites Pagos / Paywall VIP**: Portais com cobrança *"Seja VIP"* ou cadastro pago (ex: Bebee, TrabalhaES).
   - **Vagas Afirmativas Restritas**: Anúncios exclusivos para públicos específicos aos quais você não pertence (*Elas in Tech*, *Women in Tech*, *Exclusiva PCD*).
@@ -85,14 +90,14 @@ agente-vagaas/
 
 ---
 
-### 🔒 Trava de Instância Única, UTF-8 & Proteção de Caminhos no Windows
+### Trava de Instância Única, UTF-8 & Proteção de Caminhos no Windows
 - **Socket Process Lock (`garantir_instancia_unica`)**: O bot do Telegram utiliza um socket binding na porta `47891` em `modules/telegram_bot.py` que impede a execução de instâncias duplicadas simultâneas. Se um novo processo for aberto, ele encerra automaticamente para evitar mensagens repetidas no Telegram.
 - **Proteção UTF-8 (`sys.stdout.reconfigure`)**: Reconfigura o console no Windows para prevenir falhas de `UnicodeEncodeError` com emojis presentes nos títulos das vagas.
 - **Higienização e Limite de Caminhos de Arquivo (Windows MAX_PATH)**: Trunca automaticamente nomes sanitizados de empresas e títulos de vagas para um limite seguro (máximo 30/35 caracteres), eliminando completamente erros `OSError: [Errno 22] Invalid argument` no Windows ao salvar PDFs, Dossiês e Cartas de Apresentação.
 
 ---
 
-## 🗄️ Configuração do Banco de Dados no Supabase
+## Configuração do Banco de Dados no Supabase
 
 Execute o arquivo **`schema_supabase.sql`** no **SQL Editor** do seu painel Supabase (https://supabase.com/dashboard):
 
@@ -159,7 +164,7 @@ GRANT ALL ON public.prep_dossies TO anon, authenticated, service_role;
 
 ---
 
-## 👤 Modelo do Perfil Mestre (`master_profile.sample.json`)
+## Modelo do Perfil (`master_profile.sample.json`)
 
 Por conter dados pessoais sensíveis (como telefone, e-mail, histórico profissional e links), o arquivo **`master_profile.json`** está presente no `.gitignore` e **NÃO é commitado no repositório**.
 
@@ -233,7 +238,7 @@ Para uso local, crie o arquivo `master_profile.json` na raiz do projeto utilizan
 
 ---
 
-## 🔑 Configuração no GitHub Secrets & Variables
+## Configuração no GitHub Secrets & Variables
 
 Para que as automações no **GitHub Actions** funcionem na nuvem sem expor seus dados pessoais:
 
@@ -247,7 +252,7 @@ Para que as automações no **GitHub Actions** funcionem na nuvem sem expor seus
 
 ---
 
-## ⚙️ Variáveis de Ambiente (`.env`)
+## Variáveis de Ambiente (`.env`)
 
 Crie o arquivo `.env` na raiz do projeto (e cadastre as mesmas chaves em **GitHub Settings ➔ Secrets ➔ Actions**):
 
@@ -265,18 +270,18 @@ TELEGRAM_CHAT_ID=seu_chat_id_telegram
 
 ---
 
-## 📱 Comandos Interativos do Telegram
+## Comandos Interativos do Telegram
 
 Interaja com o robô em tempo real enviando os comandos:
 
-- **`/relatorio`**: Exibe o relatório sob demanda (`⚡ [RELATÓRIO SOB DEMANDA - /relatorio]`).
+- **`/relatorio`**: Exibe o relatório sob demanda (`[RELATÓRIO SOB DEMANDA - /relatorio]`).
 - **`/status`**: Exibe a cota ao vivo da SerpAPI e estatísticas de vagas do Supabase.
 - **`/buscar`**: Dispara uma varredura completa por novas vagas na web.
 - **`/ajuda`**: Exibe o menu com todos os comandos disponíveis.
 
 ---
 
-## ⏰ Disparos Automáticos Agendados (CI/CD)
+## Disparos Automáticos Agendados (CI/CD)
 
 | Automação | Cron | Horário (BRT) | Descrição |
 | :--- | :--- | :--- | :--- |
@@ -286,7 +291,7 @@ Interaja com o robô em tempo real enviando os comandos:
 
 ---
 
-## 🛡️ Conformidade & Auditoria GRC (Governance, Risk & Compliance)
+## Conformidade & Auditoria GRC (Governance, Risk & Compliance)
 
 - **Veracidade Factual Absoluta**: Garantia de zero invenções de competências ou mentiras em currículos, mantendo integridade factual perante o mercado e órgãos reguladores.
 - **Sincronização de Fuso Horário**: Todos os relatórios utilizam o Horário de Brasília (BRT / UTC-3), garantindo que as contagens de vagas batam 100% entre a nuvem (GitHub Actions) e o seu Telegram.
@@ -296,7 +301,7 @@ Interaja com o robô em tempo real enviando os comandos:
 
 ---
 
-## 🚀 Como Executar Localmente
+## Como Executar Localmente
 
 1. **Clone o repositório:**
    ```bash

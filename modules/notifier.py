@@ -120,20 +120,20 @@ def enviar_notificacao_telegram(vaga_info: dict, analise_ia: dict, caminho_pdf: 
 
     mensagem = f"""<b>{emoji_status} Match: {match_score}%</b>
 
-🏢 <b>Empresa:</b> {empresa}
-💼 <b>Cargo:</b> {titulo}
+<b>Empresa:</b> {empresa}
+<b>Cargo:</b> {titulo}
 
-💡 <b>Justificativa:</b>
+<b>Justificativa:</b>
 <i>{justificativa}</i>
 
-📝 <b>Resumo Otimizado:</b>
+<b>Resumo Otimizado:</b>
 <i>{resumo_adaptado}</i>
 
 ───────────────
-🎙️ <b>Pitch de 1 Minuto:</b>
+<b>Pitch de 1 Minuto:</b>
 <i>"{pitch}"</i>
 
-✉️ <b>Carta de Apresentação:</b>
+<b>Carta de Apresentação:</b>
 <i>{carta}</i>
 """
 
@@ -142,7 +142,7 @@ def enviar_notificacao_telegram(vaga_info: dict, analise_ia: dict, caminho_pdf: 
 
     reply_markup = {
         "inline_keyboard": [
-            [{"text": "🔗 Abrir Anúncio da Vaga", "url": link_vaga}]
+            [{"text": "Abrir Anúncio da Vaga", "url": link_vaga}]
         ]
     }
 
