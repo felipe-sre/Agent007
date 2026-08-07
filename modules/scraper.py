@@ -102,7 +102,7 @@ def escolher_melhor_link_gratuito(apply_options: list, default_link: str) -> str
         return default_link
 
     preferenciais = [
-        "gupy.io", "linkedin.com", "glassdoor", "smartrecruiters", 
+        "linkedin.com", "gupy.io", "glassdoor", "smartrecruiters", 
         "greenhouse.io", "lever.co", "workable", "solides.jobs", "programathor"
     ]
     
